@@ -1,0 +1,14 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Training artifacts & logs
+runs/
+data/*.npz
+*.log
+
+# OS / editor noise
+.DS_Store
+*.swp

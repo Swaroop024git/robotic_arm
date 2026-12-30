@@ -1,0 +1,265 @@
+<mujoco model="swaroop_room_with_so100">
+  <include file="mujoco_menagerie/trs_so_arm100/so_arm100.xml"/>
+  <compiler angle="radian" meshdir="mujoco_menagerie/trs_so_arm100/assets/" texturedir="room_assets/"/>
+
+  <visual>
+    <headlight diffuse="0.55 0.54 0.52" ambient="0.38 0.37 0.36" specular="0.15 0.15 0.15"/>
+    <rgba haze="0.88 0.90 0.94 1"/>
+    <global offwidth="1280" offheight="720" azimuth="140" elevation="-18"/>
+  </visual>
+
+  <asset>
+    <texture name="tex_floor" type="2d" file="floor_tiles.png"/>
+    <texture name="tex_wall" type="2d" file="wall_plaster.png"/>
+    <texture name="tex_plaid" type="2d" file="plaid_towel.png"/>
+    <texture name="tex_win_cloth" type="2d" file="window_cloth.png"/>
+    <texture name="tex_blanket" type="2d" file="blanket.png"/>
+    <texture name="tex_wood" type="2d" file="wood_desk.png"/>
+    <texture name="tex_heater" type="2d" file="heater_grille.png"/>
+
+    <material name="mat_floor" texture="tex_floor" texrepeat="6 8" specular="0.25" shininess="0.35" reflectance="0.06"/>
+    <material name="mat_wall" texture="tex_wall" texrepeat="4 3" specular="0.02" shininess="0.05"/>
+    <material name="mat_ceiling" rgba="0.91 0.90 0.88 1" specular="0.02"/>
+    <material name="mat_baseboard" rgba="0.46 0.31 0.21 1" specular="0.15"/>
+    <material name="mat_door" rgba="0.93 0.92 0.89 1" specular="0.12"/>
+    <material name="mat_white_furn" rgba="0.94 0.94 0.92 1" specular="0.15" shininess="0.2"/>
+    <material name="mat_wood_desk" texture="tex_wood" texrepeat="2 2" specular="0.18"/>
+    <material name="mat_plaid" texture="tex_plaid" texrepeat="2 3" specular="0.05"/>
+    <material name="mat_win_cloth" texture="tex_win_cloth" texrepeat="1 1" specular="0.05"/>
+    <material name="mat_blanket" texture="tex_blanket" texrepeat="2 2" specular="0.04"/>
+    <material name="mat_heater_grille" texture="tex_heater" texrepeat="3 4" specular="0.2"/>
+    <material name="mat_heater_wood" rgba="0.38 0.22 0.14 1" specular="0.2"/>
+    <material name="mat_black_metal" rgba="0.11 0.11 0.12 1" specular="0.35" shininess="0.4"/>
+    <material name="mat_chrome" rgba="0.62 0.63 0.66 1" specular="0.7" shininess="0.8"/>
+    <material name="mat_sheet" rgba="0.24 0.25 0.27 1" specular="0.03"/>
+    <material name="mat_mattress" rgba="0.86 0.86 0.84 1" specular="0.05"/>
+    <material name="mat_pillow" rgba="0.58 0.56 0.52 1" specular="0.03"/>
+    <material name="mat_blind" rgba="0.09 0.11 0.17 1" specular="0.04"/>
+    <material name="mat_window_glass" rgba="0.76 0.84 0.88 0.45" specular="0.9" shininess="0.9"/>
+    <material name="mat_jacket_black" rgba="0.09 0.09 0.10 1" specular="0.12"/>
+    <material name="mat_jacket_grey" rgba="0.28 0.30 0.33 1" specular="0.08"/>
+    <material name="mat_green_hoodie" rgba="0.09 0.33 0.22 1" specular="0.05"/>
+    <material name="mat_bag_cream" rgba="0.86 0.84 0.78 1" specular="0.05"/>
+    <material name="mat_teal_trim" rgba="0.12 0.62 0.64 1" specular="0.25"/>
+    <material name="mat_red_poster" rgba="0.52 0.11 0.12 1" specular="0.08"/>
+    <material name="mat_poster_mid" rgba="0.24 0.32 0.48 1" specular="0.08"/>
+    <material name="mat_poster_orange" rgba="0.85 0.44 0.18 1" specular="0.08"/>
+    <material name="mat_poster_paper" rgba="0.93 0.93 0.92 1" specular="0.04"/>
+    <material name="mat_screen" rgba="0.08 0.09 0.11 1" specular="0.55" shininess="0.7"/>
+    <material name="mat_red_ball" rgba="0.90 0.12 0.12 1" specular="0.8" shininess="0.6"/>
+    <material name="mat_glass" rgba="0.78 0.90 0.98 0.38" specular="1.0" shininess="0.9"/>
+    <material name="mat_glass_rim" rgba="0.88 0.95 1.0 0.60" specular="1.0" shininess="0.95"/>
+  </asset>
+
+  <worldbody>
+    <!-- Ceiling warm white light + daylight coming from the balcony window -->
+    <light name="ceiling_light" pos="0 0 1.65" dir="0 0 -1" diffuse="0.80 0.78 0.72" ambient="0.32 0.32 0.31" specular="0.15 0.15 0.15" castshadow="true"/>
+    <light name="window_light" pos="-0.60 0.45 0.85" dir="0.25 -0.85 -0.45" diffuse="0.52 0.56 0.62" specular="0.2 0.2 0.2" castshadow="false"/>
+
+    <!-- Desk-level camera looking right at the SO-100 arm, red ball, and wine glass -->
+    <camera name="desk_cam" pos="-0.46 -0.62 0.38" xyaxes="0.82 -0.57 0 0.25 0.36 0.90" fovy="52"/>
+
+    <!-- Red cube and wine glass placed directly on the desk surface (world z = 0) -->
+    <body name="red_ball" pos="0.06 -0.24 0.017">
+      <freejoint name="ball_joint"/>
+      <geom name="ball_geom" type="box" size="0.017 0.017 0.017" material="mat_red_ball"
+            mass="0.025" friction="2.0 0.02 0.001" solimp="0.98 0.999 0.001" solref="0.008 1"/>
+      <site name="ball_site" pos="0 0 0" size="0.004" rgba="1 0 0 0"/>
+    </body>
+
+    <body name="wine_glass" pos="-0.12 -0.24 0">
+      <geom name="glass_base" type="cylinder" pos="0 0 0.004" size="0.042 0.004" material="mat_glass"/>
+      <geom name="glass_stem" type="cylinder" pos="0 0 0.032" size="0.0055 0.024" material="mat_glass"/>
+      <geom name="glass_bowl_floor" type="cylinder" pos="0 0 0.059" size="0.035 0.003" material="mat_glass"/>
+      <geom name="bowl_wall_0"  type="box" size="0.003 0.0125 0.030" pos=" 0.0390  0.0000 0.088" euler="0  0.14 0.0000" material="mat_glass"/>
+      <geom name="bowl_wall_1"  type="box" size="0.003 0.0125 0.030" pos=" 0.0338  0.0195 0.088" euler="-0.07  0.12 0.5236" material="mat_glass"/>
+      <geom name="bowl_wall_2"  type="box" size="0.003 0.0125 0.030" pos=" 0.0195  0.0338 0.088" euler="-0.12  0.07 1.0472" material="mat_glass"/>
+      <geom name="bowl_wall_3"  type="box" size="0.003 0.0125 0.030" pos=" 0.0000  0.0390 0.088" euler="-0.14  0.00 1.5708" material="mat_glass"/>
+      <geom name="bowl_wall_4"  type="box" size="0.003 0.0125 0.030" pos="-0.0195  0.0338 0.088" euler="-0.12 -0.07 2.0944" material="mat_glass"/>
+      <geom name="bowl_wall_5"  type="box" size="0.003 0.0125 0.030" pos="-0.0338  0.0195 0.088" euler="-0.07 -0.12 2.6180" material="mat_glass"/>
+      <geom name="bowl_wall_6"  type="box" size="0.003 0.0125 0.030" pos="-0.0390  0.0000 0.088" euler=" 0.00 -0.14 3.1416" material="mat_glass"/>
+      <geom name="bowl_wall_7"  type="box" size="0.003 0.0125 0.030" pos="-0.0338 -0.0195 0.088" euler=" 0.07 -0.12 3.6652" material="mat_glass"/>
+      <geom name="bowl_wall_8"  type="box" size="0.003 0.0125 0.030" pos="-0.0195 -0.0338 0.088" euler=" 0.12 -0.07 4.1888" material="mat_glass"/>
+      <geom name="bowl_wall_9"  type="box" size="0.003 0.0125 0.030" pos=" 0.0000 -0.0390 0.088" euler=" 0.14  0.00 4.7124" material="mat_glass"/>
+      <geom name="bowl_wall_10" type="box" size="0.003 0.0125 0.030" pos=" 0.0195 -0.0338 0.088" euler=" 0.12  0.07 5.2360" material="mat_glass"/>
+      <geom name="bowl_wall_11" type="box" size="0.003 0.0125 0.030" pos=" 0.0338 -0.0195 0.088" euler=" 0.07  0.12 5.7596" material="mat_glass"/>
+      <geom name="glass_rim_0"  type="capsule" fromto=" 0.0432  0.0000 0.118  0.0374  0.0216 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_1"  type="capsule" fromto=" 0.0374  0.0216 0.118  0.0216  0.0374 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_2"  type="capsule" fromto=" 0.0216  0.0374 0.118  0.0000  0.0432 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_3"  type="capsule" fromto=" 0.0000  0.0432 0.118 -0.0216  0.0374 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_4"  type="capsule" fromto="-0.0216  0.0374 0.118 -0.0374  0.0216 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_5"  type="capsule" fromto="-0.0374  0.0216 0.118 -0.0432  0.0000 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_6"  type="capsule" fromto="-0.0432  0.0000 0.118 -0.0374 -0.0216 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_7"  type="capsule" fromto="-0.0374 -0.0216 0.118 -0.0216 -0.0374 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_8"  type="capsule" fromto="-0.0216 -0.0374 0.118  0.0000 -0.0432 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_9"  type="capsule" fromto=" 0.0000 -0.0432 0.118  0.0216 -0.0374 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_10" type="capsule" fromto=" 0.0216 -0.0374 0.118  0.0374 -0.0216 0.118" size="0.0022" material="mat_glass_rim"/>
+      <geom name="glass_rim_11" type="capsule" fromto=" 0.0374 -0.0216 0.118  0.0432  0.0000 0.118" size="0.0022" material="mat_glass_rim"/>
+      <site name="glass_center" pos="0 0 0.085" size="0.005" rgba="0 1 0 0"/>
+      <site name="glass_above" pos="0 0 0.145" size="0.005" rgba="0 0 1 0"/>
+    </body>
+
+    <!-- Entire room shifted so the desk tabletop (room z=0.74) sits exactly at world z=0 under the SO-100 base -->
+    <body name="room" pos="-1.00 -1.35 -0.74">
+      <!-- Cameras inside the room matching the user's photo viewpoints -->
+      <camera name="cam_from_door" pos="0.0 -1.65 1.45" xyaxes="1 0 0 0 -0.10 0.995" fovy="62"/>
+      <camera name="cam_from_window" pos="0.0 1.65 1.45" xyaxes="-1 0 0 0 0.12 0.993" fovy="62"/>
+      <camera name="cam_bed_wall" pos="-1.10 -0.35 1.42" xyaxes="0 -1 0 -0.08 0 0.997" fovy="60"/>
+      <camera name="cam_wardrobe_wall" pos="1.05 -0.55 1.42" xyaxes="0 1 0 0.08 0 0.997" fovy="60"/>
+
+      <!-- Floor (terracotta tiles) & ceiling -->
+      <geom name="room_floor" type="box" pos="0 0 -0.02" size="1.50 1.95 0.02" material="mat_floor"/>
+      <geom name="room_ceiling" type="box" pos="0 0 2.52" size="1.50 1.95 0.02" material="mat_ceiling"/>
+
+      <!-- 4 Main Walls (room interior: X in [-1.45, 1.45], Y in [-1.90, 1.90], Z in [0, 2.50]) -->
+      <geom name="wall_south" type="box" pos="0 -1.92 1.25" size="1.50 0.02 1.25" material="mat_wall"/>
+      <geom name="wall_north" type="box" pos="0  1.92 1.25" size="1.50 0.02 1.25" material="mat_wall"/>
+      <geom name="wall_west"  type="box" pos="-1.47 0 1.25" size="0.02 1.95 1.25" material="mat_wall"/>
+      <geom name="wall_east"  type="box" pos=" 1.47 0 1.25" size="0.02 1.95 1.25" material="mat_wall"/>
+
+      <!-- Architectural corner pillar near heater (South-West corner) & chase pillar right of window (North-East) -->
+      <geom name="pillar_sw" type="box" pos="-1.32 -1.72 1.25" size="0.14 0.18 1.25" material="mat_wall"/>
+      <geom name="pillar_ne" type="box" pos=" 0.48  1.76 1.25" size="0.22 0.14 1.25" material="mat_wall"/>
+
+      <!-- Wooden baseboards -->
+      <geom name="base_s" type="box" pos="0 -1.895 0.035" size="1.45 0.008 0.035" material="mat_baseboard"/>
+      <geom name="base_n" type="box" pos="0  1.895 0.035" size="1.45 0.008 0.035" material="mat_baseboard"/>
+      <geom name="base_w" type="box" pos="-1.445 0 0.035" size="0.008 1.90 0.035" material="mat_baseboard"/>
+      <geom name="base_e" type="box" pos=" 1.445 0 0.035" size="0.008 1.90 0.035" material="mat_baseboard"/>
+
+      <!-- ==================== SOUTH WALL (-Y): Door, Jackets, Heater, Trash ==================== -->
+      <body name="entry_door" pos="0.32 -1.885 0">
+        <geom name="door_frame" type="box" pos="0 0 1.02" size="0.47 0.018 1.02" rgba="0.88 0.87 0.83 1"/>
+        <geom name="door_panel" type="box" pos="0 0.008 1.01" size="0.43 0.018 1.01" material="mat_door"/>
+        <geom name="door_handle" type="capsule" fromto="-0.32 0.05 0.98 -0.20 0.05 0.98" size="0.012" material="mat_chrome"/>
+        <geom name="door_plate" type="box" pos="-0.34 0.03 0.95" size="0.02 0.005 0.10" material="mat_chrome"/>
+        <!-- Over-the-door hook rack + hanging jackets -->
+        <geom name="hook_rack" type="box" pos="0.02 0.03 1.98" size="0.18 0.01 0.015" material="mat_black_metal"/>
+        <geom name="jacket_black" type="box" pos="-0.08 0.09 1.48" size="0.16 0.065 0.36" euler="0 0.06 0" material="mat_jacket_black"/>
+        <geom name="jacket_grey" type="box" pos="0.11 0.075 1.54" size="0.15 0.055 0.32" euler="0 -0.08 0" material="mat_jacket_grey"/>
+        <geom name="jacket_hood" type="box" pos="-0.05 0.12 1.82" size="0.10 0.05 0.09" material="mat_jacket_black"/>
+        <geom name="pants_hanging" type="box" pos="0.03 0.05 1.02" size="0.11 0.025 0.25" rgba="0.10 0.12 0.18 1"/>
+      </body>
+
+      <!-- Light switch & outlet -->
+      <geom name="switch_plate" type="box" pos="-0.28 -1.89 1.15" size="0.045 0.008 0.085" rgba="0.93 0.92 0.89 1"/>
+
+      <!-- Small trash bin on box -->
+      <body name="trash_bin" pos="-0.42 -1.72 0">
+        <geom name="trash_box" type="box" pos="0 0 0.12" size="0.11 0.11 0.12" rgba="0.22 0.22 0.20 1"/>
+        <geom name="trash_bag" type="box" pos="0 0 0.29" size="0.11 0.10 0.09" material="mat_jacket_black"/>
+      </body>
+
+      <!-- Wall gas heater with wood bottom + grille + exhaust pipe -->
+      <body name="wall_heater" pos="-0.92 -1.74 0">
+        <geom name="heater_wood" type="box" pos="0 0 0.16" size="0.21 0.12 0.09" material="mat_heater_wood"/>
+        <geom name="heater_body" type="box" pos="0 0 0.50" size="0.21 0.12 0.25" material="mat_heater_grille"/>
+        <geom name="heater_pipe" type="cylinder" pos="-0.19 0.0 0.72" size="0.055 0.12" euler="0 1.5708 0" material="mat_chrome"/>
+      </body>
+
+      <!-- ==================== WEST WALL (-X): Drying Rack, Wardrobe, Low Cabinet ==================== -->
+      <!-- Foldable drying rack with draped clothes -->
+      <body name="drying_rack" pos="-1.08 -0.98 0">
+        <geom name="rack_top" type="box" pos="0 0 0.86" size="0.28 0.48 0.015" material="mat_chrome"/>
+        <geom name="rack_leg_1" type="capsule" fromto="-0.22 -0.38 0.02 0.22 0.36 0.85" size="0.012" material="mat_chrome"/>
+        <geom name="rack_leg_2" type="capsule" fromto="0.22 -0.38 0.02 -0.22 0.36 0.85" size="0.012" material="mat_chrome"/>
+        <geom name="rack_leg_3" type="capsule" fromto="-0.22 0.38 0.02 0.22 -0.36 0.85" size="0.012" material="mat_chrome"/>
+        <geom name="rack_leg_4" type="capsule" fromto="0.22 0.38 0.02 -0.22 -0.36 0.85" size="0.012" material="mat_chrome"/>
+        <!-- Clothes pile on top -->
+        <geom name="cloth_green" type="box" pos="0.06 0.12 0.94" size="0.21 0.22 0.08" euler="0.12 0.10 0.3" material="mat_green_hoodie"/>
+        <geom name="cloth_black" type="box" pos="-0.06 -0.18 0.93" size="0.19 0.20 0.07" euler="-0.1 0.05 -0.2" material="mat_jacket_black"/>
+        <geom name="cloth_white_bag" type="cylinder" pos="0.15 0.42 0.36" size="0.11 0.22" material="mat_bag_cream"/>
+      </body>
+
+      <!-- Tall white two-door wardrobe + plaid towel + suitcase & fan on top -->
+      <body name="wardrobe" pos="-1.12 0.02 0">
+        <geom name="wardrobe_body" type="box" pos="0 0 0.92" size="0.30 0.46 0.92" material="mat_white_furn"/>
+        <geom name="wardrobe_seam" type="box" pos="0.302 0 0.92" size="0.002 0.004 0.90" rgba="0.65 0.65 0.65 1"/>
+        <geom name="wardrobe_knob_1" type="sphere" pos="0.315 -0.04 0.96" size="0.015" material="mat_white_furn"/>
+        <!-- Blue & white plaid towel hanging on right door -->
+        <geom name="plaid_towel" type="box" pos="0.32 0.24 1.30" size="0.018 0.17 0.44" euler="0 0.03 0" material="mat_plaid"/>
+        <!-- Suitcase & black fan on top -->
+        <geom name="top_suitcase" type="box" pos="0.02 0.18 1.97" size="0.22 0.26 0.12" material="mat_jacket_black"/>
+        <geom name="top_suitcase_trim" type="box" pos="0.242 0.18 1.97" size="0.004 0.25 0.015" material="mat_teal_trim"/>
+        <geom name="fan_base" type="cylinder" pos="0.05 0.22 2.11" size="0.09 0.02" material="mat_black_metal"/>
+        <geom name="fan_head" type="cylinder" pos="0.08 0.22 2.26" size="0.14 0.05" euler="0 1.4 0" material="mat_black_metal"/>
+      </body>
+
+      <!-- Low white cabinet near window + laundry bags -->
+      <body name="low_cabinet" pos="-1.22 1.05 0">
+        <geom name="low_cab_body" type="box" pos="0 0 0.40" size="0.21 0.45 0.40" material="mat_white_furn"/>
+        <geom name="low_cab_organizer" type="box" pos="0.02 0.18 0.90" size="0.10 0.12 0.10" material="mat_black_metal"/>
+        <geom name="laundry_bag_1" type="cylinder" pos="0.34 0.35 0.22" size="0.13 0.22" material="mat_bag_cream"/>
+        <geom name="laundry_bag_2" type="box" pos="0.36 0.56 0.18" size="0.11 0.08 0.18" rgba="0.45 0.45 0.47 1"/>
+      </body>
+
+      <!-- ==================== NORTH WALL (+Y): Balcony Window / Door & Pillar Poster ==================== -->
+      <body name="balcony_window" pos="-0.25 1.885 0">
+        <geom name="win_frame_l" type="box" pos="-0.47 0 1.05" size="0.04 0.03 1.05" material="mat_white_furn"/>
+        <geom name="win_frame_r" type="box" pos=" 0.47 0 1.05" size="0.04 0.03 1.05" material="mat_white_furn"/>
+        <geom name="win_frame_t" type="box" pos="0 0 2.08" size="0.51 0.03 0.04" material="mat_white_furn"/>
+        <geom name="win_glass" type="box" pos="0 0.005 1.05" size="0.43 0.008 1.02" material="mat_window_glass"/>
+        <geom name="win_blind" type="box" pos="0 -0.015 1.62" size="0.42 0.010 0.44" material="mat_blind"/>
+        <geom name="win_cloth" type="box" pos="0 -0.022 0.46" size="0.48 0.010 0.42" material="mat_win_cloth"/>
+      </body>
+
+      <!-- Red poster on protruding North-East pillar -->
+      <geom name="poster_red" type="box" pos="0.48 1.615 1.48" size="0.14 0.004 0.20" material="mat_red_poster"/>
+
+      <!-- ==================== EAST WALL (+X): Light-Wood Desk, Monitor, Laptop, Chair, Bed, Posters ==================== -->
+      <body name="desk" pos="1.05 1.28 0">
+        <!-- Tabletop: top surface at room z = 0.74 (matches world z = 0 under SO-100!) -->
+        <geom name="desk_top" type="box" pos="0 0 0.72" size="0.38 0.56 0.02" material="mat_wood_desk"/>
+        <geom name="desk_leg_1" type="box" pos="-0.33 -0.50 0.35" size="0.025 0.025 0.35" material="mat_black_metal"/>
+        <geom name="desk_leg_2" type="box" pos=" 0.33 -0.50 0.35" size="0.025 0.025 0.35" material="mat_black_metal"/>
+        <geom name="desk_leg_3" type="box" pos="-0.33  0.50 0.35" size="0.025 0.025 0.35" material="mat_black_metal"/>
+        <geom name="desk_leg_4" type="box" pos=" 0.33  0.50 0.35" size="0.025 0.025 0.35" material="mat_black_metal"/>
+        <!-- Monitor & laptop pushed to back edge so SO-100 has clear working area -->
+        <geom name="monitor_stand" type="box" pos="0.28 0.14 0.80" size="0.04 0.06 0.06" material="mat_black_metal"/>
+        <geom name="monitor_panel" type="box" pos="0.26 0.14 1.00" size="0.015 0.23 0.16" material="mat_screen"/>
+        <geom name="laptop_base" type="box" pos="0.18 -0.26 0.752" size="0.10 0.14 0.010" material="mat_black_metal"/>
+        <geom name="laptop_lid" type="box" pos="0.29 -0.26 0.86" size="0.008 0.14 0.11" euler="0 -0.22 0" material="mat_screen"/>
+      </body>
+
+      <!-- Black swivel desk chair -->
+      <body name="desk_chair" pos="0.34 1.26 0">
+        <geom name="chair_base_1" type="capsule" fromto="0 0 0.04 0.24 0 0.04" size="0.015" material="mat_black_metal"/>
+        <geom name="chair_base_2" type="capsule" fromto="0 0 0.04 -0.24 0 0.04" size="0.015" material="mat_black_metal"/>
+        <geom name="chair_base_3" type="capsule" fromto="0 0 0.04 0 0.24 0.04" size="0.015" material="mat_black_metal"/>
+        <geom name="chair_base_4" type="capsule" fromto="0 0 0.04 0 -0.24 0.04" size="0.015" material="mat_black_metal"/>
+        <geom name="chair_stem" type="cylinder" pos="0 0 0.24" size="0.022 0.20" material="mat_black_metal"/>
+        <geom name="chair_seat" type="box" pos="0 0 0.45" size="0.20 0.21 0.028" material="mat_black_metal"/>
+        <geom name="chair_back" type="box" pos="-0.19 0 0.70" size="0.025 0.20 0.16" euler="0 -0.10 0" material="mat_blanket"/>
+      </body>
+
+      <!-- Single bed along East wall (pillow toward door -Y, brown blanket toward desk +Y) -->
+      <body name="bed" pos="0.94 -0.45 0">
+        <!-- Metal frame legs & rails -->
+        <geom name="bed_frame" type="box" pos="0 0 0.30" size="0.49 0.98 0.03" material="mat_black_metal"/>
+        <geom name="bed_leg_1" type="box" pos="-0.46 -0.94 0.15" size="0.025 0.025 0.15" material="mat_black_metal"/>
+        <geom name="bed_leg_2" type="box" pos=" 0.46 -0.94 0.15" size="0.025 0.025 0.15" material="mat_black_metal"/>
+        <geom name="bed_leg_3" type="box" pos="-0.46  0.94 0.15" size="0.025 0.025 0.15" material="mat_black_metal"/>
+        <geom name="bed_leg_4" type="box" pos=" 0.46  0.94 0.15" size="0.025 0.025 0.15" material="mat_black_metal"/>
+        <!-- Two suitcases tucked under the bed -->
+        <geom name="under_bag_1" type="box" pos="-0.05 -0.45 0.13" size="0.24 0.30 0.11" material="mat_jacket_black"/>
+        <geom name="under_bag_1_trim" type="box" pos="-0.292 -0.45 0.13" size="0.004 0.29 0.015" material="mat_teal_trim"/>
+        <geom name="under_bag_2" type="box" pos="-0.05  0.22 0.13" size="0.24 0.30 0.11" material="mat_jacket_black"/>
+        <geom name="under_bag_2_trim" type="box" pos="-0.292  0.22 0.13" size="0.004 0.29 0.015" material="mat_teal_trim"/>
+        <!-- Mattress + dark grey fitted sheet -->
+        <geom name="mattress" type="box" pos="0 0 0.41" size="0.48 0.96 0.09" material="mat_mattress"/>
+        <geom name="sheet_top" type="box" pos="0 0 0.49" size="0.49 0.97 0.035" material="mat_sheet"/>
+        <!-- Folded brown/beige fleece blanket at foot end (+Y) -->
+        <geom name="blanket" type="box" pos="-0.02 0.56 0.54" size="0.46 0.36 0.038" material="mat_blanket"/>
+        <!-- Pillows at head end (-Y) -->
+        <geom name="pillow_1" type="box" pos="0.06 -0.68 0.58" size="0.26 0.20 0.065" euler="0.15 0 0.18" material="mat_pillow"/>
+        <geom name="pillow_2" type="box" pos="0.14 -0.78 0.62" size="0.24 0.16 0.055" euler="0.25 0 -0.10" rgba="0.88 0.87 0.85 1"/>
+      </body>
+
+      <!-- 3 Haikyuu posters along East wall above the bed -->
+      <geom name="poster_left_bg" type="box" pos="1.445  0.25 1.48" size="0.004 0.14 0.20" material="mat_poster_paper"/>
+      <geom name="poster_mid_bg"  type="box" pos="1.445 -0.22 1.48" size="0.004 0.15 0.21" material="mat_poster_mid"/>
+      <geom name="poster_mid_art" type="box" pos="1.442 -0.22 1.54" size="0.002 0.07 0.07" material="mat_poster_orange"/>
+      <geom name="poster_right_bg" type="box" pos="1.445 -0.70 1.48" size="0.004 0.14 0.20" material="mat_poster_paper"/>
+    </body>
+  </worldbody>
+</mujoco>

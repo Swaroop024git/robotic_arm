@@ -1,0 +1,81 @@
+<mujoco model="so_arm100_ball_glass_scene">
+  <include file="mujoco_menagerie/trs_so_arm100/so_arm100.xml"/>
+  <compiler angle="radian" meshdir="mujoco_menagerie/trs_so_arm100/assets/"/>
+
+  <visual>
+    <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.15 0.25 0.35 1"/>
+    <global azimuth="135" elevation="-22"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3"
+      markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.15"/>
+    <material name="red_ball_mat" rgba="0.90 0.12 0.12 1.0" specular="0.8" shininess="0.6" reflectance="0.1"/>
+    <material name="glass_mat" rgba="0.78 0.90 0.98 0.38" specular="1.0" shininess="0.9" reflectance="0.25"/>
+    <material name="glass_rim_mat" rgba="0.88 0.95 1.0 0.60" specular="1.0" shininess="0.95"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 -0.2 1.5" dir="0 0.1 -1" directional="true"/>
+    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
+
+    <!-- Overview camera framing the arm, red ball, and wine glass -->
+    <camera name="overview" pos="0.34 -0.68 0.36" xyaxes="0.90 0.43 0 -0.17 0.36 0.92" fovy="45"/>
+
+    <!-- Graspable red cube (3.4 cm side length: flat faces grip cleanly with SO-100 pads) -->
+    <body name="red_ball" pos="0.06 -0.24 0.017">
+      <freejoint name="ball_joint"/>
+      <geom name="ball_geom" type="box" size="0.017 0.017 0.017" material="red_ball_mat"
+            mass="0.025" friction="2.0 0.02 0.001" solimp="0.98 0.999 0.001" solref="0.008 1"/>
+      <site name="ball_site" pos="0 0 0" size="0.005" rgba="1 0 0 0"/>
+    </body>
+
+    <!-- Wine glass (fixed to table for stable RL training; hollow bowl walls hold the cube) -->
+    <body name="wine_glass" pos="-0.12 -0.24 0">
+      <!-- Foot / base -->
+      <geom name="glass_base" type="cylinder" pos="0 0 0.004" size="0.042 0.004"
+            material="glass_mat" friction="0.8 0.005 0.0001"/>
+      <!-- Stem -->
+      <geom name="glass_stem" type="cylinder" pos="0 0 0.032" size="0.0055 0.024"
+            material="glass_mat"/>
+      <!-- Bowl floor -->
+      <geom name="glass_bowl_floor" type="cylinder" pos="0 0 0.059" size="0.035 0.003"
+            material="glass_mat" friction="0.7 0.005 0.0001"/>
+
+      <!-- Hollow bowl walls: 12 slightly flared wall panels forming a smooth cup -->
+      <geom name="bowl_wall_0"  type="box" size="0.003 0.0125 0.030" pos=" 0.0390  0.0000 0.088" euler="0  0.14 0.0000" material="glass_mat"/>
+      <geom name="bowl_wall_1"  type="box" size="0.003 0.0125 0.030" pos=" 0.0338  0.0195 0.088" euler="-0.07  0.12 0.5236" material="glass_mat"/>
+      <geom name="bowl_wall_2"  type="box" size="0.003 0.0125 0.030" pos=" 0.0195  0.0338 0.088" euler="-0.12  0.07 1.0472" material="glass_mat"/>
+      <geom name="bowl_wall_3"  type="box" size="0.003 0.0125 0.030" pos=" 0.0000  0.0390 0.088" euler="-0.14  0.00 1.5708" material="glass_mat"/>
+      <geom name="bowl_wall_4"  type="box" size="0.003 0.0125 0.030" pos="-0.0195  0.0338 0.088" euler="-0.12 -0.07 2.0944" material="glass_mat"/>
+      <geom name="bowl_wall_5"  type="box" size="0.003 0.0125 0.030" pos="-0.0338  0.0195 0.088" euler="-0.07 -0.12 2.6180" material="glass_mat"/>
+      <geom name="bowl_wall_6"  type="box" size="0.003 0.0125 0.030" pos="-0.0390  0.0000 0.088" euler=" 0.00 -0.14 3.1416" material="glass_mat"/>
+      <geom name="bowl_wall_7"  type="box" size="0.003 0.0125 0.030" pos="-0.0338 -0.0195 0.088" euler=" 0.07 -0.12 3.6652" material="glass_mat"/>
+      <geom name="bowl_wall_8"  type="box" size="0.003 0.0125 0.030" pos="-0.0195 -0.0338 0.088" euler=" 0.12 -0.07 4.1888" material="glass_mat"/>
+      <geom name="bowl_wall_9"  type="box" size="0.003 0.0125 0.030" pos=" 0.0000 -0.0390 0.088" euler=" 0.14  0.00 4.7124" material="glass_mat"/>
+      <geom name="bowl_wall_10" type="box" size="0.003 0.0125 0.030" pos=" 0.0195 -0.0338 0.088" euler=" 0.12  0.07 5.2360" material="glass_mat"/>
+      <geom name="bowl_wall_11" type="box" size="0.003 0.0125 0.030" pos=" 0.0338 -0.0195 0.088" euler=" 0.07  0.12 5.7596" material="glass_mat"/>
+
+      <!-- Subtle rim highlight ring -->
+      <geom name="glass_rim_0"  type="capsule" fromto=" 0.0432  0.0000 0.118  0.0374  0.0216 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_1"  type="capsule" fromto=" 0.0374  0.0216 0.118  0.0216  0.0374 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_2"  type="capsule" fromto=" 0.0216  0.0374 0.118  0.0000  0.0432 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_3"  type="capsule" fromto=" 0.0000  0.0432 0.118 -0.0216  0.0374 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_4"  type="capsule" fromto="-0.0216  0.0374 0.118 -0.0374  0.0216 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_5"  type="capsule" fromto="-0.0374  0.0216 0.118 -0.0432  0.0000 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_6"  type="capsule" fromto="-0.0432  0.0000 0.118 -0.0374 -0.0216 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_7"  type="capsule" fromto="-0.0374 -0.0216 0.118 -0.0216 -0.0374 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_8"  type="capsule" fromto="-0.0216 -0.0374 0.118  0.0000 -0.0432 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_9"  type="capsule" fromto=" 0.0000 -0.0432 0.118  0.0216 -0.0374 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_10" type="capsule" fromto=" 0.0216 -0.0374 0.118  0.0374 -0.0216 0.118" size="0.0022" material="glass_rim_mat"/>
+      <geom name="glass_rim_11" type="capsule" fromto=" 0.0374 -0.0216 0.118  0.0432  0.0000 0.118" size="0.0022" material="glass_rim_mat"/>
+
+      <!-- Target sites used by the RL reward function -->
+      <site name="glass_center" pos="0 0 0.085" size="0.006" rgba="0 1 0 0"/>
+      <site name="glass_above" pos="0 0 0.145" size="0.006" rgba="0 0 1 0"/>
+    </body>
+  </worldbody>
+</mujoco>
