@@ -2,7 +2,7 @@
 
 A hands-on robotics simulation project built around the **SO-100 (Standard Open Arm-100)** 6-DOF manipulator in **MuJoCo**, integrated with **Gymnasium**, **Stable-Baselines3 (SAC)**, **PyTorch Behavior Cloning**, and **Hugging Face LeRobot**.
 
-The robot learns to pick up a **red cube** and drop it into a **translucent wine glass** with physically simulated hollow bowl walls — both in a clean tabletop scene and inside a **recreated 3D bedroom environment** built from real photos.
+The robot learns to pick up a **red cube** and drop it into a **translucent wine glass** with physically simulated hollow bowl walls both in a clean tabletop scene and inside a **recreated 3D bedroom environment** built from real photos.
 
 ---
 
